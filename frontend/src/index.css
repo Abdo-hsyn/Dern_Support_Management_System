@@ -1,0 +1,225 @@
+/* ============================================
+   Dern-Support Design System
+   ============================================ */
+
+:root {
+  --ds-primary: #1a56db;
+  --ds-primary-dark: #1245b8;
+  --ds-bg: #f5f7fb;
+  --ds-card-bg: #ffffff;
+  --ds-border: #e5e9f2;
+  --ds-text: #1e2a3b;
+  --ds-text-muted: #6b7a99;
+  --ds-navbar-bg: #0f2444;
+  --ds-navbar-h: 62px;
+  --ds-radius: 12px;
+  --ds-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 4px 12px rgba(0,0,0,0.05);
+  --ds-shadow-lg: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+/* ---- App Shell ---- */
+.ds-app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+.ds-main { flex: 1; }
+.ds-footer { border-top: 1px solid var(--ds-border); background: var(--ds-card-bg); }
+
+/* ---- Navbar ---- */
+.ds-navbar {
+  background: var(--ds-navbar-bg) !important;
+  height: var(--ds-navbar-h);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+.ds-navbar .navbar-brand { font-size: 1.1rem; letter-spacing: -0.3px; }
+.ds-navbar .nav-link { color: rgba(255,255,255,0.78) !important; font-size: 0.875rem; padding: 0.4rem 0.7rem !important; border-radius: 6px; transition: background 0.15s, color 0.15s; }
+.ds-navbar .nav-link:hover { background: rgba(255,255,255,0.1); color: #fff !important; }
+
+/* ---- Cards ---- */
+.ds-card {
+  background: var(--ds-card-bg);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+  overflow: hidden;
+}
+.ds-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--ds-border);
+  background: transparent;
+}
+.ds-card-body { padding: 1.25rem; }
+
+/* ---- Stat Cards ---- */
+.ds-stat-card {
+  border-radius: var(--ds-radius);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--ds-shadow);
+  border: 1px solid transparent;
+  background: #fff;
+}
+.ds-stat-icon {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+.ds-stat-body { display: flex; flex-direction: column; }
+.ds-stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.ds-stat-label { font-size: 0.78rem; color: var(--ds-text-muted); margin-top: 3px; }
+
+.ds-stat-primary .ds-stat-icon { background: #e8f0fe; color: var(--ds-primary); }
+.ds-stat-info    .ds-stat-icon { background: #e0f7ff; color: #0e9fc9; }
+.ds-stat-success .ds-stat-icon { background: #e6f9ef; color: #1a8a4e; }
+.ds-stat-warning .ds-stat-icon { background: #fff8e1; color: #b37400; }
+.ds-stat-secondary .ds-stat-icon { background: #f0f0f5; color: #555; }
+
+/* ---- Tables ---- */
+.ds-table { font-size: 0.875rem; }
+.ds-table thead tr th {
+  background: #f8f9fc;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ds-text-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--ds-border);
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+.ds-table tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  border-color: var(--ds-border);
+}
+.ds-table tbody tr:hover td { background: #f8faff; }
+
+/* ---- Buttons ---- */
+.ds-btn-primary {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.ds-btn-primary:hover {
+  background: var(--ds-primary-dark);
+  border-color: var(--ds-primary-dark);
+}
+
+/* ---- Auth Pages ---- */
+.ds-auth-page {
+  min-height: calc(100vh - var(--ds-navbar-h) - 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #f0f5ff 0%, #f5f7fb 100%);
+}
+.ds-auth-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--ds-shadow-lg);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--ds-border);
+}
+.ds-auth-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.ds-auth-brand i {
+  font-size: 2.5rem;
+  color: var(--ds-primary);
+}
+.ds-auth-brand h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0.3rem 0 0.2rem;
+  color: var(--ds-navbar-bg);
+}
+.ds-auth-brand p { color: var(--ds-text-muted); font-size: 0.85rem; margin: 0; }
+.ds-auth-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.2rem; }
+.ds-auth-subtitle { color: var(--ds-text-muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
+
+.ds-link { color: var(--ds-primary); text-decoration: none; }
+.ds-link:hover { text-decoration: underline; }
+
+.ds-demo-creds {
+  border-top: 1px solid var(--ds-border);
+  padding-top: 1rem;
+}
+
+/* ---- Timeline ---- */
+.ds-timeline { position: relative; padding-left: 1.5rem; }
+.ds-timeline-item { position: relative; padding-bottom: 1.25rem; }
+.ds-timeline-item:not(.last)::before {
+  content: '';
+  position: absolute;
+  left: -1.15rem;
+  top: 0.6rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--ds-border);
+}
+.ds-timeline-dot {
+  position: absolute;
+  left: -1.4rem;
+  top: 0.35rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--ds-primary);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--ds-primary);
+}
+.ds-timeline-content {
+  background: #f8faff;
+  border: 1px solid var(--ds-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+/* ---- Avatar ---- */
+.ds-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: #e8f0fe;
+  color: var(--ds-primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto;
+}
+
+/* ---- Form Controls ---- */
+.form-control:focus, .form-select:focus {
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 0.2rem rgba(26, 86, 219, 0.15);
+}
+.input-group-text {
+  background: #f8f9fc;
+  border-color: #dee2e6;
+  color: var(--ds-text-muted);
+}
+
+/* ---- Alert Tweaks ---- */
+.alert { border-radius: 10px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 576px) {
+  .ds-auth-card { padding: 1.75rem 1.25rem; }
+  .ds-stat-value { font-size: 1.3rem; }
+  .ds-card-body { padding: 1rem; }
+}
